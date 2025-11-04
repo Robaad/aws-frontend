@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Examen AWS - Nginx + Java Spring Boot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    p {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #007700;
+    }
+  </style>
+</head>
+<body>
+  <h1>Frontend Nginx + Backend Java Spring Boot</h1>
+  <p>Haz clic en el botón para conectar con el backend.</p>
+  <button id="btn">Conectar al backend</button>
+  <p id="respuesta"></p>
+
+  <script>
+    console.log("Frontend cargado correctamente ✅");
+
+    document.getElementById("btn").addEventListener("click", async () => {
+      console.log("Botón pulsado, intentando conectar al backend...");
+
+      try {
+        //ustituye esta IP por la IP PÚBLICA del backend según tu escenario
+        const backendURL = "http://52.90.20.142:8080/api/mensaje";
+
+        const res = await fetch(backendURL);
+        console.log("Respuesta HTTP:", res.status);
+
+        if (!res.ok) {
+          throw new Error("Error HTTP " + res.status);
+        }
+
+        const data = await res.json();
+        console.log("Respuesta del backend:", data);
+
+        document.getElementById("respuesta").textContent = data.mensaje;
+      } catch (error) {
+        console.error("Error al conectar con el backend:", error);
+        document.getElementById("respuesta").textContent =
+          "No se pudo conectar con el backend. Revisa la IP o los permisos.";
+      }
+    });
+  </script>
+</body>
+</html>
